@@ -11,43 +11,58 @@ export default async function HomePage() {
   return (
     <main>
       <section className="hero">
-        <p className="meta">Portfolio</p>
-        <h1>Romain Dutreilly</h1>
-        <p>Développeur web. Je construis des applications simples et utiles.</p>
+        <div className="hero-top label">
+          <span>(Portfolio — 2026)</span>
+          <span>Montpellier, France</span>
+        </div>
+        <h1 className="hero-title">
+          Romain <span className="pill" aria-hidden="true" />
+          <br />
+          Dutreilly
+        </h1>
+        <p className="hero-text">
+          Étudiant passionné par le web, je conçois des sites soignés et accessibles, de la maquette à la mise en
+          ligne.
+        </p>
         <Link className="button" href="/a-propos">
           En savoir plus
         </Link>
       </section>
 
-      <section>
-        <h2>Projets</h2>
+      <section id="projets">
+        <p className="label">(01) — Sélectionnés</p>
+        <h2 className="section-title">Projets</h2>
         <div className="grid">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} number={index + 1} />
           ))}
         </div>
       </section>
 
       <section>
-        <h2>Compétences</h2>
+        <p className="label">(02) — Ce que je sais faire</p>
+        <h2 className="section-title">Compétences</h2>
         <ul className="tags">
           {skills.map((skill) => (
             <li key={skill.name}>
               {skill.name}
-              {skill.level && <span className="meta"> · {skill.level}</span>}
+              {skill.level && <span className="label"> · {skill.level}</span>}
             </li>
           ))}
         </ul>
       </section>
 
       <section>
-        <h2>Derniers articles</h2>
+        <p className="label">(03) — Journal</p>
+        <h2 className="section-title">Articles</h2>
         <div className="grid">
           {articles.slice(0, 3).map((article) => (
             <ArticleCard key={article.slug} article={article} />
           ))}
         </div>
-        <Link href="/articles">Tous les articles →</Link>
+        <Link className="button" href="/articles">
+          Tous les articles →
+        </Link>
       </section>
     </main>
   );

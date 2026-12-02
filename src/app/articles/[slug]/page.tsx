@@ -9,7 +9,7 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
 
   return (
     <main className="prose">
-      <p className="meta">{article.published_at.toLocaleDateString("fr-FR")}</p>
+      <p className="label">{article.published_at.toLocaleDateString("fr-FR")}</p>
       <h1>{article.title}</h1>
       {article.cover_url && (
         // eslint-disable-next-line @next/next/no-img-element

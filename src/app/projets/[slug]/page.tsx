@@ -9,6 +9,7 @@ export default async function ProjectPage({ params }: PageProps<"/projets/[slug]
 
   return (
     <main className="prose">
+      <p className="label">Projet</p>
       <h1>{project.title}</h1>
       {project.summary && <p className="lead">{project.summary}</p>}
       <ul className="tags">

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
+import { Archivo_Black, JetBrains_Mono, Manrope } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
+
+const titre = Archivo_Black({ subsets: ["latin"], weight: "400", variable: "--font-titre" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-texte" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: {
@@ -11,20 +16,29 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={`${titre.variable} ${manrope.variable} ${mono.variable}`}>
       <body>
         <header className="header">
           <Link href="/" className="logo">
-            Romain
+            RD <span className="label">Développeur web</span>
           </Link>
           <nav aria-label="Navigation principale">
-            <Link href="/">Accueil</Link>
-            <Link href="/articles">Articles</Link>
-            <Link href="/a-propos">À propos</Link>
+            <Link href="/#projets">01 Projets</Link>
+            <Link href="/articles">02 Articles</Link>
+            <Link href="/a-propos">03 À propos</Link>
           </nav>
         </header>
+
         {children}
-        <footer className="footer">© {new Date().getFullYear()} Romain Dutreilly</footer>
+
+        <footer className="footer">
+          <p className="label">Prochaine étape</p>
+          <p className="footer-title">Un projet à discuter ?</p>
+          <a className="button button-light" href="mailto:romain.dutreilly@gmail.com">
+            Écrivez-moi →
+          </a>
+          <p className="label">© 2026 Romain Dutreilly. Tous droits réservés.</p>
+        </footer>
       </body>
     </html>
   );

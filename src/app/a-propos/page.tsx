@@ -13,6 +13,7 @@ export default async function AboutPage() {
 
   return (
     <main className="prose">
+      <p className="label">(À propos)</p>
       <h1>{page.title}</h1>
       <Markdown>{page.content ?? ""}</Markdown>
     </main>

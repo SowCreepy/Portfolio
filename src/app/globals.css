@@ -1,26 +1,293 @@
-/* Styles de base : la mise en forme d'après la maquette viendra ensuite */
+/* Esthétique de la maquette « Portfolio v9 », sans les animations */
+
+:root {
+  --creme: #f3f1ec;
+  --encre: #141414;
+  --gris: #8f8c86;
+  --trait: #d9d6cf;
+  --hachures: #e4e1da;
+}
 
 * {
   box-sizing: border-box;
   margin: 0;
+  padding: 0;
 }
 
 body {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 24px;
-  font-family: system-ui, sans-serif;
+  background: var(--creme);
+  color: var(--encre);
+  font-family: var(--font-texte), sans-serif;
   line-height: 1.6;
 }
 
-main,
-section {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px 0;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 img {
+  display: block;
   max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-titre), sans-serif;
+  font-weight: 400; /* Archivo Black est déjà très grasse */
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+}
+
+h3 {
+  font-size: 1.4rem;
+}
+
+/* Petites étiquettes en police mono, comme « (01) — SÉLECTIONNÉS » */
+.label {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--gris);
+}
+
+/* En-tête */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 40px;
+}
+
+.logo {
+  font-family: var(--font-titre), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.header nav {
+  display: flex;
+  gap: 32px;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* Contenu */
+
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 40px 120px;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.section-title {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  text-transform: uppercase;
+}
+
+/* Accueil */
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--encre);
+}
+
+.hero-title {
+  font-size: clamp(3.5rem, 12vw, 10rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* La forme de pilule noire à côté du prénom */
+.pill {
+  display: inline-block;
+  width: 1.4em;
+  height: 0.6em;
+  border-radius: 999px;
+  background: var(--encre);
+}
+
+.hero-text {
+  max-width: 480px;
+  font-size: 1.15rem;
+}
+
+/* Boutons en forme de pilule */
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 1px solid var(--encre);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--encre);
+  color: var(--creme);
+}
+
+.button-light {
+  background: var(--creme);
+  color: var(--encre);
+}
+
+/* Cartes */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 40px;
+  width: 100%;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-border {
+  padding: 24px;
+  border: 1px solid var(--trait);
+  border-radius: 20px;
+}
+
+/* Zone d'image ; hachures quand il n'y a pas encore de capture */
+.cover {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 20px;
+  background: repeating-linear-gradient(-45deg, var(--hachures) 0 12px, var(--creme) 12px 24px);
+  color: var(--gris);
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-footer {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+}
+
+.tags li {
+  padding: 6px 16px;
+  border: 1px solid var(--encre);
+  border-radius: 999px;
+}
+
+/* Pages de détail (article, projet, à propos) */
+
+.prose {
+  max-width: 720px;
+  gap: 24px;
+}
+
+.prose img {
+  border-radius: 20px;
+}
+
+.prose h2 {
+  margin-top: 16px;
+  font-size: 1.8rem;
+}
+
+.lead {
+  font-size: 1.25rem;
+}
+
+/* Pied de page sombre */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 80px 40px 40px;
+  border-radius: 32px 32px 0 0;
+  background: var(--encre);
+  color: var(--creme);
+}
+
+.footer-title {
+  font-family: var(--font-titre), sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.footer .button:hover {
+  background: transparent;
+  color: var(--creme);
+  border-color: var(--creme);
+}
+
+/* Téléphone */
+
+@media (max-width: 700px) {
+  .header {
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .header nav {
+    gap: 16px;
+  }
+
+  main {
+    gap: 80px;
+    padding: 24px 24px 80px;
+  }
+
+  .hero-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    padding: 60px 24px 32px;
+  }
 }

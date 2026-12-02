@@ -11,7 +11,8 @@ export default async function ArticlesPage() {
 
   return (
     <main>
-      <h1>Articles</h1>
+      <p className="label">(03) — Journal</p>
+      <h1 className="section-title">Articles</h1>
       <div className="grid">
         {articles.map((article) => (
           <ArticleCard key={article.slug} article={article} />
