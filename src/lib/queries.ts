@@ -100,7 +100,7 @@ export async function getSkills(): Promise<Skill[]> {
   const { rows } = await db.query<Skill>(
     `select name, category, level
      from skills
-     order by name asc`,
+     order by category asc, name asc`,
   );
   return rows;
 }

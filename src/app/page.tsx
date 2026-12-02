@@ -7,6 +7,8 @@ import { getArticles, getProjects, getSkills } from "@/lib/queries";
 export default async function HomePage() {
   await connection(); // lit la base à chaque visite, pas au build
   const [projects, skills, articles] = await Promise.all([getProjects(), getSkills(), getArticles()]);
+  // Une liste par catégorie : « Langages », « Logiciels & plateformes »
+  const categories = [...new Set(skills.map((skill) => skill.category))];
 
   return (
     <main>
@@ -42,14 +44,18 @@ export default async function HomePage() {
       <section>
         <p className="label">(02) — Ce que je sais faire</p>
         <h2 className="section-title">Compétences</h2>
-        <ul className="tags">
-          {skills.map((skill) => (
-            <li key={skill.name}>
-              {skill.name}
-              {skill.level && <span className="label"> · {skill.level}</span>}
-            </li>
-          ))}
-        </ul>
+        {categories.map((category) => (
+          <div key={category} className="skills-group">
+            <p className="label">{category}</p>
+            <ul className="tags">
+              {skills
+                .filter((skill) => skill.category === category)
+                .map((skill) => (
+                  <li key={skill.name}>{skill.name}</li>
+                ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
       <section>
