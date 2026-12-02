@@ -1,4 +1,4 @@
--- Création des tables du portfolio (PostgreSQL sur O2switch)
+-- Création des tables du portfolio (PostgreSQL 9.6 sur O2switch)
 -- À exécuter dans phpPgAdmin, connecté avec l'utilisateur principal cPanel.
 -- Avant : remplacer partout « moncompte_lecteur » par le nom complet
 -- de l'utilisateur en lecture seule créé dans cPanel.
@@ -6,7 +6,7 @@
 -- 1. Tables
 
 create table articles (
-  id bigint generated always as identity primary key,
+  id bigserial primary key,
   title text not null,
   slug text not null unique,
   excerpt text,
@@ -18,7 +18,7 @@ create table articles (
 );
 
 create table pages (
-  id bigint generated always as identity primary key,
+  id bigserial primary key,
   title text not null,
   slug text not null unique,
   content text,
@@ -27,7 +27,7 @@ create table pages (
 );
 
 create table projects (
-  id bigint generated always as identity primary key,
+  id bigserial primary key,
   title text not null,
   slug text not null unique,
   summary text,
@@ -40,7 +40,7 @@ create table projects (
 );
 
 create table skills (
-  id bigint generated always as identity primary key,
+  id bigserial primary key,
   name text not null unique,
   category text,
   level text,
